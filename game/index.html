@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grandfather's Study — Misteri Kamar Kakek</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="viewport" aria-label="Grandfather's Study point-and-click adventure">
+    <section id="stage-frame">
+      <canvas id="study-canvas" width="1280" height="720" aria-label="Grandfather's Study painted room scene"></canvas>
+
+      <header id="top-hud">
+        <div class="title-plaque">
+          <span class="title-main">Grandfather's Study</span>
+          <span class="title-sub">Misteri Kamar Kakek</span>
+        </div>
+        <div class="hud-right">
+          <div id="clue-badge" class="status-pill" aria-live="polite">Mystery: Locked Drawer</div>
+          <div id="secret-badge" class="status-pill secret-pill" aria-live="polite">Secret: 0 / 1</div>
+          <button id="btn-highlights" class="hud-button" type="button" title="Toggle hotspot markers (H)">Hotspots: ON</button>
+          <button id="btn-sound" class="hud-button" type="button" title="Toggle procedural sound">Sound: ON</button>
+        </div>
+      </header>
+
+      <div id="verb-banner" role="status" aria-live="polite">
+        <span id="verb-tag" class="verb-tag">EXPLORE</span>
+        <span id="verb-text">Move your cursor over objects in Grandfather's study to investigate.</span>
+      </div>
+
+      <section id="dialogue-panel" class="dialogue-panel hidden" aria-live="polite">
+        <canvas id="portrait-canvas" width="76" height="76" aria-hidden="true"></canvas>
+        <div class="dialogue-body">
+          <div class="dialogue-header">
+            <span id="dialogue-speaker" class="dialogue-speaker">Raka</span>
+            <span id="dialogue-mood" class="dialogue-mood">Observing</span>
+          </div>
+          <p id="dialogue-line" class="dialogue-line"></p>
+        </div>
+        <button id="btn-dismiss-dialogue" class="dialogue-dismiss" type="button">Continue</button>
+      </section>
+
+      <footer id="inventory-bar" aria-label="Inventory strip">
+        <div class="inventory-label">
+          <span>SATCHEL</span>
+          <span id="held-indicator" class="held-indicator">Click item to hold</span>
+        </div>
+        <div id="inventory-strip" class="inventory-strip" role="list"></div>
+      </footer>
+
+      <section id="letter-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+        <div class="parchment-card">
+          <div class="parchment-border">
+            <p class="parchment-kicker">GRANDFATHER ARDI'S SECRET LETTER</p>
+            <h2 id="letter-title">To My Grandchild, Raka</h2>
+            <div id="letter-sealed-view" class="letter-sealed-view">
+              <p class="letter-preface">
+                Inside the mahogany drawer rests an ivory envelope bound with Grandfather Ardi's crimson crane wax seal.
+              </p>
+              <button id="btn-break-seal" class="wax-seal-button" type="button">
+                <span class="wax-disc" aria-hidden="true"></span>
+                <span>Break Crimson Wax Seal</span>
+              </button>
+            </div>
+            <div id="letter-open-view" class="letter-open-view hidden">
+              <p>
+                "If you are reading this, my patient detective, then you remembered how my old clock still keeps faith with seven-fifteen—the hour your grandmother and I planted the jasmine tree beneath the east ridge."
+              </p>
+              <p>
+                "Do not let anyone sell this quiet house for timber. Inside the brass meridian globe I hid my silver keepsake watch, and behind these walls lies the deed that preserves our family orchard for every generation after me."
+              </p>
+              <p id="letter-secret-note" class="letter-secret-note"></p>
+              <p class="letter-signature">— Grandfather Ardi</p>
+              <button id="btn-finish-mystery" class="primary-action-btn" type="button">Complete Mystery</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ending-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+        <div class="ending-card">
+          <p class="ending-kicker">CASE SOLVED — MISTERI KAMAR KAKEK</p>
+          <h2 id="ending-title">The Orchard Deed Is Safe</h2>
+          <p id="ending-summary" class="ending-summary"></p>
+          <div id="ending-stats" class="ending-stats"></div>
+          <p id="ending-epilogue" class="ending-epilogue"></p>
+          <div class="ending-actions">
+            <button id="btn-replay" class="primary-action-btn" type="button">Play Again</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
